@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Report AI</title>
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="user-info">
+      <span id="userName"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="card">
+      
+      <h1>Understand Your Medical Report Easily</h1>
+      <p class="subtitle">
+        Get clear, simple explanations of your results.
+      </p>
+
+      <div class="upload-box">
+        <div class="icon">📄➕</div>
+        <h3>Upload Your Report</h3>
+
+        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.txt" hidden />
+        <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+          Choose File
+        </button>
+
+        <p class="file-type">PDF, JPG, PNG or TXT</p>
+
+        <p id="fileName" class="file-name"></p>
+      </div>
+
+      <div class="form-group">
+        <select id="language" class="language-select">
+          <option value="en">English</option>
+          <option value="hi">हिंदी</option>
+          <option value="od">ଓଡିଆ</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+
+      <button class="analyze-btn" onclick="analyzeReport()">
+        Analyze Report
+      </button>
+
+      <div id="loading" class="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p>Analyzing your report...</p>
+      </div>
+
+      <div id="results" class="results" style="display:none;">
+        <h2>Your Results</h2>
+        <div id="resultsList"></div>
+        <div class="disclaimer">
+          <p id="disclaimer"></p>
+        </div>
+        <button class="play-audio-btn" onclick="playAudio()" id="playAudioBtn" style="display:none;">
+          🔊 Play Audio Explanation
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="static/script.js"></script>
+  <script>
+    const userEmail = localStorage.getItem('userEmail');
+    const userName = localStorage.getItem('userName');
+    
+    if (!userEmail) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('userName').textContent = 'Hello, ' + userName;
+    }
+    
+    function logout() {
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userName');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

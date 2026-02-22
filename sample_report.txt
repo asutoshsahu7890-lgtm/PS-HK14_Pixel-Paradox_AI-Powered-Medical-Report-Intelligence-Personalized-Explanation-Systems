@@ -1,0 +1,15 @@
+Medical Test Report
+Patient Name: John Doe
+Date: 2024-01-15
+
+BLOOD TEST RESULTS:
+Hemoglobin: 14.5 g/dL
+Blood Sugar: 110 mg/dL  
+HbA1c: 5.8 %
+Total Cholesterol: 210 mg/dL
+Blood Pressure Systolic: 120 mmHg
+Blood Pressure Diastolic: 80 mmHg
+RBC Count: 5.0 million/mcL
+WBC Count: 7500 /mcL
+Platelets: 250000 /mcL
+Uric Acid: 5.5 mg/dL

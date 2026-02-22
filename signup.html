@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+Sign Up - Medical  <title> Report AI</title>
+  <link rel="stylesheet" href="static/style.css" />
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 50px auto;
+    }
+    .auth-card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .auth-card h1 {
+      color: #1f3c88;
+      margin-bottom: 10px;
+    }
+    .auth-card p {
+      color: #6c7a89;
+      margin-bottom: 25px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #2c3e50;
+      font-weight: 500;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d0d8e8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #2f80ed, #1c60d6);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+    .auth-btn:hover {
+      opacity: 0.9;
+    }
+    .switch-auth {
+      text-align: center;
+      color: #6c7a89;
+    }
+    .switch-auth a {
+      color: #2f80ed;
+      text-decoration: none;
+    }
+    .error-msg {
+      color: #f44336;
+      background: #ffebee;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+    }
+    .success-msg {
+      color: #4caf50;
+      background: #e8f5e9;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h1>Create Account!</h1>
+    <p>Sign up to analyze your medical reports</p>
+    
+    <div id="errorMsg" class="error-msg"></div>
+    <div id="successMsg" class="success-msg"></div>
+    
+    <form id="signupForm">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" required placeholder="Enter your name">
+      </div>
+      
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required placeholder="Enter your email">
+      </div>
+      
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="Create a password">
+      </div>
+      
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+      </div>
+      
+      <button type="submit" class="auth-btn">Sign Up</button>
+    </form>
+    
+    <p class="switch-auth">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  // Check if already logged in
+  if (localStorage.getItem('userEmail')) {
+    window.location.href = 'index.html';
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    
+    // Check if passwords match
+    if (password !== confirmPassword) {
+      document.getElementById('errorMsg').textContent = 'Passwords do not match';
+      document.getElementById('errorMsg').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      return;
+    }
+    
+    // Get existing users
+    const users = JSON.parse(localStorage.getItem('users') || '{}');
+    
+    // Check if email already exists
+    if (users[email]) {
+      document.getElementById('errorMsg').textContent = 'Email already registered';
+      document.getElementById('errorMsg').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      return;
+    }
+    
+    // Save new user
+    users[email] = {
+      name: name,
+      password: password
+    };
+    localStorage.setItem('users', JSON.stringify(users));
+    
+    // Show success message
+    document.getElementById('errorMsg').style.display = 'none';
+    document.getElementById('successMsg').textContent = 'Account created successfully! Redirecting to login...';
+    document.getElementById('successMsg').style.display = 'block';
+    
+    // Redirect to login after 2 seconds
+    setTimeout(function() {
+      window.location.href = 'login.html';
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #aab4dc 0%, #cea3e4 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.card h1 {
+  color: #1f3c88;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #6c7a89;
+  margin-bottom: 25px;
+}
+
+.upload-box {
+  border: 2px dashed #cbd5e1;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 20px;
+  background: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+  border-color: #667eea;
+  background: #f1f5f9;
+}
+
+.upload-box .icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.upload-box h3 {
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+.choose-btn {
+  background: linear-gradient(to right, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.choose-btn:hover {
+  transform: scale(1.05);
+}
+
+.file-type {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.file-name {
+  color: #334155;
+  font-size: 14px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.language-select,
+.input-field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d0d8e8;
+  border-radius: 10px;
+  font-size: 14px;
+  background: white;
+}
+
+.language-select:focus,
+.input-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.analyze-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(to right, #2f80ed, #1c60d6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.analyze-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(47, 128, 237, 0.4);
+}
+
+.loading {
+  text-align: center;
+  padding: 30px;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.results {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 15px;
+}
+
+.results h2 {
+  color: #1f3c88;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.result-item {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: white;
+  border-left: 4px solid #667eea;
+}
+
+.result-item.high {
+  border-left-color: #e74c3c;
+}
+
+.result-item.low {
+  border-left-color: #f39c12;
+}
+
+.result-item.normal {
+  border-left-color: #2ecc71;
+}
+
+.result-name {
+  font-weight: 600;
+  color: #334155;
+}
+
+.result-value {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.result-value.high {
+  color: #e74c3c;
+}
+
+.result-value.low {
+  color: #f39c12;
+}
+
+.result-value.normal {
+  color: #2ecc71;
+}
+
+.disclaimer {
+  margin-top: 15px;
+  padding: 10px;
+  background: #fff3cd;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #856404;
+  text-align: center;
+}
+
+.play-audio-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to right, #27ae60, #1e8449);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
